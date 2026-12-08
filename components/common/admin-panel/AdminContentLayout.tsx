@@ -16,16 +16,16 @@ export const AdminContentLayout = ({ title, children }: Readonly<AdminContentLay
   useEffect(() => {
     const height = document.querySelector('header');
     if (height) {
-      console.log(height.offsetHeight);
+      // console.log(height.offsetHeight);
       setNavbarHeight(height.offsetHeight);
     }
   }, []);
   return (
-    <div>
+    <div className={`relative`} style={{ minHeight: `calc(100vh - ${navbarHeight})` }}>
       <div className="fixed top-0 z-50 w-full">
         <Navbar title={title} />
       </div>
-      <div className={`min-h-calc(100vh-${navbarHeight}) relative mt-20 border px-16`}>{children}</div>
+      <div className={`px-16 pt-20`}>{children}</div>
       <Footer />
     </div>
   );
