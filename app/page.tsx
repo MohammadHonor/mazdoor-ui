@@ -1,15 +1,5 @@
-'use client';
+import { redirect } from 'next/navigation';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-
-// import { redirect } from 'next/navigation';
-
-export default function Home() {
-  const router = useRouter();
-  useEffect(() => {
-    router.push('/home');
-  }, [router]);
-  // redirect('/home')
-  return <h1>loading</h1>;
+export default function RootPage() {
+  redirect('/home');
 }
