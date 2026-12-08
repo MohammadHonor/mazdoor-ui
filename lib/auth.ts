@@ -33,7 +33,7 @@ export const authOptions: NextAuthOptions = {
   ],
   session: {
     strategy: 'jwt',
-    maxAge: 2 * 60,
+    maxAge: 2 * 60 * 60,
   },
   pages: {
     signIn: '/home',

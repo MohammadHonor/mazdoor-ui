@@ -1,4 +1,5 @@
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signIn } from 'next-auth/react';
 import { useForm } from 'react-hook-form';
@@ -15,6 +16,8 @@ interface LoginProps {
 }
 
 export const Login: React.FC<LoginProps> = ({ openModal, setOpenModal }) => {
+  console.log('openModal', openModal);
+  const router = useRouter();
   const form = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -33,6 +36,7 @@ export const Login: React.FC<LoginProps> = ({ openModal, setOpenModal }) => {
       if (result?.ok) {
         console.log('login successfull');
         setOpenModal(false);
+        router.push('/home');
       } else {
         console.log('login not success');
       }

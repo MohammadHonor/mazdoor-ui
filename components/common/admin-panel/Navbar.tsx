@@ -1,7 +1,7 @@
 // import { title } from "process"
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LogInIcon } from 'lucide-react';
 import { useSession } from 'next-auth/react';
@@ -17,24 +17,14 @@ interface NavbarProps {
 
 export const Navbar = ({ title }: Readonly<NavbarProps>) => {
   const { status } = useSession();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      setIsAuthenticated(false);
-    } else if (status === 'authenticated') {
-      setIsAuthenticated(true);
-    }
-  }, [status]);
-  // console.log('isAuthenticated:', isAuthenticated);
-
   const [modalType, setModalType] = useState<modalType>(null);
   const router = useRouter();
-  // const [isActivate, setIsActivate] = useState<boolean>(false);
+  const isAuthenticated = status === 'authenticated';
+  const isLoading = status === 'loading';
   const linkTitle = ['WHY MAZDOOR', 'Services', 'Mazdoor', 'Team', 'About Us'];
   const buttonTitle = ['Sign Up', 'Join'];
 
   const handleJoinAndSignupbutton = (title: string) => {
-    // console.log(title)
     if (title === 'Join') {
       setModalType('join');
     } else if (title === 'Sign Up') {
@@ -43,9 +33,8 @@ export const Navbar = ({ title }: Readonly<NavbarProps>) => {
   };
 
   const handleNavigate = (title: string) => {
-    switch (title) {
-      case 'WHY MAZDOOR':
-        router.push('/home');
+    if (title === 'WHY MAZDOOR') {
+      router.push('/home');
     }
   };
 
@@ -61,7 +50,7 @@ export const Navbar = ({ title }: Readonly<NavbarProps>) => {
           </Button>
         ))}
       </div>
-      {!isAuthenticated && (
+      {!isLoading && !isAuthenticated && (
         <div className="flex gap-4">
           {buttonTitle.map((title: string, idx: number) => (
             <Button

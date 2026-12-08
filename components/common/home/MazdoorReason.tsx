@@ -1,13 +1,17 @@
-import { useState } from 'react';
+'use client';
+
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import labourImage from '@/public/assets/images/labour.png';
 
 import { Button } from '@/components/ui/button';
-import { Geolocation } from '@/components/common/geolocation/Geolocation';
 
 export const MazdoorReason = () => {
-  const [openModal, setOpenModal] = useState<boolean>(false);
-
+  const router = useRouter();
+  const findMazdoor = () => {
+    // console.log('findMazdoor');
+    router.push('/mazdoor');
+  };
   return (
     <div className="z-0 flex justify-between">
       <div className="relative mt-20 flex flex-col gap-8">
@@ -17,14 +21,13 @@ export const MazdoorReason = () => {
         <span className="text-2xl">
           Our job is to filling your provide you mazdoor with <br /> fast and free method at doorstep
         </span>
-        <Button variant="ghost" onClick={() => setOpenModal(true)} className="w-32 rounded-3xl bg-red-500 text-white">
+        <Button variant="ghost" onClick={findMazdoor} className="w-32 rounded-3xl bg-red-500 text-white">
           Find Mazdoor
         </Button>
       </div>
       <div className="mr-48">
-        <Image src={labourImage} alt="labour-image" className="z-0 size-[40rem]" />
+        <Image src={labourImage} alt="labour-image" className="z-0 size-160" />
       </div>
-      {openModal && <Geolocation openModal={true} />}
     </div>
   );
 };

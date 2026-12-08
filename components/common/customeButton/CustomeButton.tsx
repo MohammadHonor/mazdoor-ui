@@ -1,20 +1,26 @@
-import { Building, KeySquare } from 'lucide-react';
+import { getIconComponent } from '@/utils/helper';
 
 import { Button } from '@/components/ui/button';
 
 interface CustomeButtonProps {
-  readonly name: string;
+  readonly label: string;
+  readonly isActive?: boolean;
+  readonly onClick: (label: string) => void;
 }
 
-export default function CustomeButton({ name }: CustomeButtonProps) {
+export default function CustomeButton({ label, isActive, onClick }: CustomeButtonProps) {
+  const IconComponent = getIconComponent(label);
+  const iconPosition = label === 'Next' ? 'right' : 'left';
   return (
-    <Button variant="ghost" className="flex w-26 items-center gap-1 rounded border border-gray-400">
-      {name == 'Workers' ? (
-        <KeySquare data-testid="worker" className="size-3" />
-      ) : (
-        <Building data-testid="not_worker" className="size-3" />
-      )}
-      <span>{name}</span>
+    <Button
+      variant="ghost"
+      className="flex w-28 items-center gap-1 rounded-md border border-gray-400"
+      disabled={isActive}
+      onClick={() => onClick?.(label)}
+    >
+      {iconPosition === 'left' && <IconComponent data-testid={label} className="size-3" />}
+      <span>{label}</span>
+      {iconPosition === 'right' && <IconComponent className="size-3" />}
     </Button>
   );
 }
