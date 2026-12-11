@@ -18,14 +18,14 @@ export const getIconComponent = (label: string) => {
 export const options = {
   skills: {
     id: 'skills',
-    options: ['All skill'],
+    options: ['All skill', 'Plumber', 'Electrician', 'Carpenter', 'Painter', 'Mason', 'Welder'],
   },
   location: {
     id: 'location',
     options: ['Within 10 km', 'Within 1 km', 'Within 5 km'],
   },
   availability: {
-    id: 'availability',
+    id: 'is_active',
     options: ['Any availability', 'Available', 'Unavailable'],
   },
   sortBy: {
