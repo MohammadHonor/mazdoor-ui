@@ -16,7 +16,7 @@ import { ProfileCard } from '@/components/common/profileCard/ProfileCard';
 
 interface SearchFiltersParams {
   skills: string | null;
-  availability: string | null;
+  is_active: boolean | null;
   location: string | null;
   sortBy: string | null;
 }
@@ -32,10 +32,11 @@ export default function MAzdoor() {
   const [activeButton, setActiveButton] = useState<'Workers' | 'Employers'>('Workers');
   const [searchBy, setSearchBy] = useState<SearchFiltersParams>({
     skills: null,
-    availability: null,
+    is_active: null,
     location: null,
     sortBy: null,
   });
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -46,8 +47,8 @@ export default function MAzdoor() {
           url: `${API_BASE_URL}${ROUTES.USER_LIST}`,
           params: {
             name: userName || null,
-            skills: searchBy.skills,
-            availability: searchBy.availability,
+            skills: searchBy.skills?.toUpperCase(),
+            is_active: searchBy.is_active,
             location: searchBy.location,
             sortBy: searchBy.sortBy,
           },
@@ -58,6 +59,7 @@ export default function MAzdoor() {
           setUserList(response.data);
         }
       } catch (error) {
+        setUserList([]);
         console.log(error);
       }
     }, 500);
@@ -73,12 +75,22 @@ export default function MAzdoor() {
     setUserName(e.target.value);
   };
 
-  const handledropdownChange = useCallback((key: string, value: string) => {
-    console.log(value);
-    setSearchBy((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+  const handledropdownChange = useCallback((key: string, value: string | null | boolean) => {
+    setSearchBy((prev) => {
+      if (value === 'Available') {
+        value = true;
+      }
+      if (value === 'Unavailable') {
+        value = false;
+      }
+      if (value === 'Any availability') {
+        value = null;
+      }
+      return {
+        ...prev,
+        [key]: value,
+      };
+    });
   }, []);
 
   const handleButton = (label: string) => {
@@ -120,6 +132,11 @@ export default function MAzdoor() {
         </div>
         <div className="flex flex-wrap gap-4">
           <ProfileCard userList={userList} />
+          {userList.length === 0 && (
+            <div className="flex h-[50vh] w-full items-center justify-center">
+              <span className="text-lg font-semibold">No data found</span>
+            </div>
+          )}
         </div>
         <Pagination />
       </div>
