@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { options } from '@/utils/helper';
 import axios from 'axios';
 import { MapPin } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 
 import { API_BASE_URL } from '@/lib/config';
 import { ROUTES } from '@/lib/routes';
@@ -36,12 +37,15 @@ export default function MAzdoor() {
     location: null,
     sortBy: null,
   });
+  const { data: session, status } = useSession();
 
   useEffect(() => {
+    if (status !== 'authenticated' || !session?.access_token) return;
     const controller = new AbortController();
 
     const timer = setTimeout(async () => {
       try {
+        console.log('session', session);
         const response = await axios({
           method: 'GET',
           url: `${API_BASE_URL}${ROUTES.USER_LIST}`,
@@ -51,6 +55,9 @@ export default function MAzdoor() {
             is_active: searchBy.is_active,
             location: searchBy.location,
             sortBy: searchBy.sortBy,
+          },
+          headers: {
+            Authorization: `Bearer ${session?.access_token}`,
           },
           signal: controller.signal,
         });
@@ -68,8 +75,7 @@ export default function MAzdoor() {
       clearTimeout(timer);
       controller.abort();
     };
-    // fetchData().catch((error)=>console.log(error))
-  }, [userName, searchBy]);
+  }, [userName, searchBy, session, status]);
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserName(e.target.value);

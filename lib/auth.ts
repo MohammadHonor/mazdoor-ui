@@ -16,12 +16,15 @@ export const authOptions: NextAuthOptions = {
             method: 'POST',
             url: 'http://127.0.0.1:8000/mazdoor-api/v1/user/login',
             data: {
-              email: credentials?.email,
+              username: credentials?.email,
               password: credentials?.password,
             },
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
           });
-          console.log('user data', user);
           if (user) {
+            // console.log('user data', user.data);
             return user.data;
           }
           return null;
@@ -41,19 +44,21 @@ export const authOptions: NextAuthOptions = {
   },
   callbacks: {
     jwt({ token, user }) {
-      // console.log("user", user);
+      console.log('user', user);
       if (user) {
-        token.id = user.id;
+        token.id = user.id ?? '';
         token.username = user.name ?? '';
         token.email = user.email ?? '';
+        token.access_token = user.access_token ?? null;
       }
       return token;
     },
     session({ session, token }) {
       if (token && session.user) {
-        session.user.id = token.id;
-        session.user.name = token.name;
-        session.user.email = token.email;
+        session.user.id = typeof token.id === 'string' ? token.id : '';
+        session.user.name = typeof token.username === 'string' ? token.username : session.user.name;
+        session.user.email = typeof token.email === 'string' ? token.email : session.user.email;
+        session.access_token = typeof token.access_token === 'string' ? token.access_token : null;
       }
       return session;
     },
