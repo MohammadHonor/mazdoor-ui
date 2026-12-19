@@ -20,11 +20,14 @@ interface SearchFiltersParams {
   is_active: boolean | null;
   location: string | null;
   sortBy: string | null;
+  page: number | null;
+  size: number | null;
 }
 
 export default function MAzdoor() {
   const [userList, setUserList] = useState<[]>([]);
   const [userName, setUserName] = useState<string>('');
+  const [pageNumber, setPageNumber] = useState<number>(1);
   const skills = options.skills;
 
   const location = options.location;
@@ -36,6 +39,8 @@ export default function MAzdoor() {
     is_active: null,
     location: null,
     sortBy: null,
+    page: null,
+    size: null,
   });
   const { data: session, status } = useSession();
 
@@ -55,6 +60,7 @@ export default function MAzdoor() {
             is_active: searchBy.is_active,
             location: searchBy.location,
             sortBy: searchBy.sortBy,
+            page: pageNumber,
           },
           headers: {
             Authorization: `Bearer ${session?.access_token}`,
@@ -75,7 +81,7 @@ export default function MAzdoor() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [userName, searchBy, session, status]);
+  }, [userName, searchBy, session, status, pageNumber]);
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserName(e.target.value);
@@ -144,7 +150,7 @@ export default function MAzdoor() {
             </div>
           )}
         </div>
-        <Pagination />
+        <Pagination onPageChange={setPageNumber} />
       </div>
     </AdminContentLayout>
   );
